@@ -6,6 +6,11 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+- `install.sh`'s smoke test called `extract --sample-sheet`, a flag that no
+  longer exists, so every install warned that the smoke test failed. It now
+  passes `--bclconvert-samplesheet`.
+
 ## [0.9.0] — 2026-12-10
 
 ### Added
