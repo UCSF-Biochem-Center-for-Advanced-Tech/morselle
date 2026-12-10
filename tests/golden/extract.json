@@ -6,8 +6,10 @@
       "class_partial": 7,
       "class_unparseable": 19,
       "demux.assigned": 69,
-      "demux.assigned_early": 73,
-      "demux.index_unreachable": 19,
+      "demux.assigned_early": 77,
+      "demux.index_landmark": 5,
+      "demux.index_landmark_assigned": 4,
+      "demux.index_unreachable": 14,
       "demux.per_sample": [
         {
           "pairs": 5,
@@ -68,7 +70,7 @@
       ],
       "demux.per_sample_early": [
         {
-          "pairs": 7,
+          "pairs": 9,
           "sample": "V2_GEX"
         },
         {
@@ -112,7 +114,7 @@
           "sample": "M5_GEX"
         },
         {
-          "pairs": 3,
+          "pairs": 4,
           "sample": "M6-1_GEX"
         },
         {
@@ -120,12 +122,12 @@
           "sample": "M6-2_GEX"
         },
         {
-          "pairs": 2,
+          "pairs": 3,
           "sample": "M7_GEX"
         }
       ],
       "demux.undetermined": 5,
-      "demux.undetermined_early": 8,
+      "demux.undetermined_early": 9,
       "demux.via_conflict": 1,
       "demux.via_dual": 42,
       "demux.via_i5_only": 26,
@@ -170,7 +172,7 @@
       "V6_GEX_S6_L001_R2_001.fastq.gz": "e042c541dae2fa21",
       "V7_GEX_S7_L001_R1_001.fastq.gz": "fc9ff8c722ba7c27",
       "V7_GEX_S7_L001_R2_001.fastq.gz": "5c53ae7faa6644c8",
-      "failed.fastq.gz": "270acd8766d4dcdf"
+      "failed.fastq.gz": "bff9509015564a81"
     }
   },
   "smoke_sheet_both_indexes": {
@@ -181,7 +183,9 @@
       "class_unparseable": 19,
       "demux.assigned": 42,
       "demux.assigned_early": 42,
-      "demux.index_unreachable": 19,
+      "demux.index_landmark": 5,
+      "demux.index_landmark_assigned": 0,
+      "demux.index_unreachable": 14,
       "demux.per_sample": [
         {
           "pairs": 3,
@@ -299,7 +303,7 @@
         }
       ],
       "demux.undetermined": 32,
-      "demux.undetermined_early": 39,
+      "demux.undetermined_early": 44,
       "demux.via_conflict": 1,
       "demux.via_dual": 42,
       "demux.via_i5_only": 0,
@@ -354,8 +358,10 @@
       "class_partial": 7,
       "class_unparseable": 19,
       "demux.assigned": 69,
-      "demux.assigned_early": 73,
-      "demux.index_unreachable": 19,
+      "demux.assigned_early": 77,
+      "demux.index_landmark": 5,
+      "demux.index_landmark_assigned": 4,
+      "demux.index_unreachable": 14,
       "demux.per_sample": [
         {
           "pairs": 5,
@@ -416,7 +422,7 @@
       ],
       "demux.per_sample_early": [
         {
-          "pairs": 7,
+          "pairs": 9,
           "sample": "V2_GEX"
         },
         {
@@ -460,7 +466,7 @@
           "sample": "M5_GEX"
         },
         {
-          "pairs": 3,
+          "pairs": 4,
           "sample": "M6-1_GEX"
         },
         {
@@ -468,12 +474,12 @@
           "sample": "M6-2_GEX"
         },
         {
-          "pairs": 2,
+          "pairs": 3,
           "sample": "M7_GEX"
         }
       ],
       "demux.undetermined": 5,
-      "demux.undetermined_early": 8,
+      "demux.undetermined_early": 9,
       "demux.via_conflict": 1,
       "demux.via_dual": 42,
       "demux.via_i5_only": 26,
@@ -518,7 +524,7 @@
       "V6_GEX_S6_L001_R2_001.fastq.gz": "b823ddaeef2dcd47",
       "V7_GEX_S7_L001_R1_001.fastq.gz": "fc9ff8c722ba7c27",
       "V7_GEX_S7_L001_R2_001.fastq.gz": "0313719731a16d72",
-      "failed.fastq.gz": "270acd8766d4dcdf"
+      "failed.fastq.gz": "bff9509015564a81"
     }
   },
   "smoke_sheet_no_index_indels": {
@@ -528,8 +534,10 @@
       "class_partial": 7,
       "class_unparseable": 19,
       "demux.assigned": 69,
-      "demux.assigned_early": 72,
-      "demux.index_unreachable": 19,
+      "demux.assigned_early": 76,
+      "demux.index_landmark": 5,
+      "demux.index_landmark_assigned": 4,
+      "demux.index_unreachable": 14,
       "demux.per_sample": [
         {
           "pairs": 5,
@@ -590,7 +598,7 @@
       ],
       "demux.per_sample_early": [
         {
-          "pairs": 7,
+          "pairs": 9,
           "sample": "V2_GEX"
         },
         {
@@ -634,7 +642,7 @@
           "sample": "M5_GEX"
         },
         {
-          "pairs": 3,
+          "pairs": 4,
           "sample": "M6-1_GEX"
         },
         {
@@ -642,12 +650,12 @@
           "sample": "M6-2_GEX"
         },
         {
-          "pairs": 2,
+          "pairs": 3,
           "sample": "M7_GEX"
         }
       ],
       "demux.undetermined": 5,
-      "demux.undetermined_early": 9,
+      "demux.undetermined_early": 10,
       "demux.via_conflict": 1,
       "demux.via_dual": 40,
       "demux.via_i5_only": 28,
@@ -692,7 +700,7 @@
       "V6_GEX_S6_L001_R2_001.fastq.gz": "e042c541dae2fa21",
       "V7_GEX_S7_L001_R1_001.fastq.gz": "fc9ff8c722ba7c27",
       "V7_GEX_S7_L001_R2_001.fastq.gz": "5c53ae7faa6644c8",
-      "failed.fastq.gz": "270acd8766d4dcdf"
+      "failed.fastq.gz": "6f5ef359630fe3df"
     }
   },
   "smoke_sheet_tags_rigid_index": {
@@ -702,8 +710,10 @@
       "class_partial": 7,
       "class_unparseable": 19,
       "demux.assigned": 66,
-      "demux.assigned_early": 69,
-      "demux.index_unreachable": 19,
+      "demux.assigned_early": 73,
+      "demux.index_landmark": 5,
+      "demux.index_landmark_assigned": 4,
+      "demux.index_unreachable": 14,
       "demux.per_sample": [
         {
           "pairs": 5,
@@ -764,7 +774,7 @@
       ],
       "demux.per_sample_early": [
         {
-          "pairs": 7,
+          "pairs": 9,
           "sample": "V2_GEX"
         },
         {
@@ -808,7 +818,7 @@
           "sample": "M5_GEX"
         },
         {
-          "pairs": 3,
+          "pairs": 4,
           "sample": "M6-1_GEX"
         },
         {
@@ -816,12 +826,12 @@
           "sample": "M6-2_GEX"
         },
         {
-          "pairs": 2,
+          "pairs": 3,
           "sample": "M7_GEX"
         }
       ],
       "demux.undetermined": 8,
-      "demux.undetermined_early": 12,
+      "demux.undetermined_early": 13,
       "demux.via_conflict": 1,
       "demux.via_dual": 40,
       "demux.via_i5_only": 24,
@@ -866,7 +876,7 @@
       "V6_GEX_S6_L001_R2_001.fastq.gz": "b823ddaeef2dcd47",
       "V7_GEX_S7_L001_R1_001.fastq.gz": "fc9ff8c722ba7c27",
       "V7_GEX_S7_L001_R2_001.fastq.gz": "0313719731a16d72",
-      "failed.fastq.gz": "270acd8766d4dcdf"
+      "failed.fastq.gz": "6f5ef359630fe3df"
     }
   }
 }

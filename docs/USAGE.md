@@ -275,6 +275,7 @@ orientations; orientation is auto-detected and enforced per file).
 | `--r1-tail-relock` | on | For barcode failures, re-find the R1-primer tail allowing up to two insertions/deletions/mismatches and read the barcode + UMI after it; accepted only on a whitelist (or unique within-1) barcode (`XB:i:7`). On CAT02 Multiome: +0.54% / +0.23% of reads assigned; rescued barcodes land on cell-like barcodes at the exact-match rate. A re-locked read the index demux left unassigned is demultiplexed again from the re-located barcode (`whitelist.relock_reanchored`). Against Illumina molecules from the same library, its barcodes are right as often as Hamming-1's (CAT02 91% / 79%, CAT06 Flex 91%). `--r1-tail-relock false` turns it off. |
 | `--index-window` | 3 | Offset-tolerant i5/i7 matching (absorbs indels shifting the index). |
 | `--index-indels` | on | Also match an i5/i7 with one insertion or deletion inside the index, over the same `--index-window` frames, only when mismatch-only matching finds nothing. Enabled per index only if the sample sheet is safe for it (logged). On CAT02 Multiome: +0.2–0.7% of reads assigned and +2 points of dual-index assignment, no read moved between samples; CAT06 Flex: part of +0.69 points assigned with re-lock. `--index-indels false` turns it off. |
+| `--index-landmarks` | on | For reads that stop before the cell-barcode end (no R1 located), place i7 from the end of the R2 primer or the start of P7, and i5 from the end of P5 or the start of the R1 primer, whichever survives (each matched alone, ~12% edits), and let the sample sheet decide. These reads have no barcode and are not emitted; they count in the early demux (`demux.index_landmark`, `demux.index_landmark_assigned`). On CAT02 run1 chunk 1: `assigned_early` 62.1% → 87.4% (rdb-convert 85.7%), and every read rdb-convert also assigned went to the same library. `--index-landmarks false` turns it off. |
 | `--index-max-mm` | 1 | Max mismatches when matching sample-sheet indices. |
 | `--demux-index` | auto | `dual`, `both`, `i5` or `i7`. Auto = `dual` with the per-read rule: an index alone assigns only when it names exactly one sample; an index shared by several samples (combinatorial sheets, or overlapping mismatch neighbourhoods) is narrowed to one by the other index, or the read stays undetermined. |
 | `--realign` | on | Single-indel CB rescue — recovers ~+1% of reads at high precision (`--realign false` to disable). |
@@ -413,6 +414,15 @@ In `--out-dir`:
   (`identified_i5_shared` / `_i7_shared`); and how many abstained because a
   shifted-frame mismatch hit had a competing sample (`i5_float_tie` /
   `i7_float_tie`).
+  `demux.assigned_early` / `undetermined_early` is the index demux of every
+  read before any barcode or cDNA gate, comparable to Illumina's own index
+  demultiplex: R1-located reads plus, with `--index-landmarks`, reads placed
+  from library constants alone (`index_landmark`, of which
+  `index_landmark_assigned` were assigned). `index_unreachable` counts the
+  reads with neither.
+- With `--failed-output FILE`, every read that does not produce a pair, as the
+  original read with `XF:Z:<reason>` in its comment, followed by
+  `XD:Z:<sample>` when the index demux assigned it.
 - `sample_sheet.csv` — the normalized flat sample sheet.
 
 Every run also prints a **RUN SUMMARY** to stderr (elapsed, threads, reads/sec,

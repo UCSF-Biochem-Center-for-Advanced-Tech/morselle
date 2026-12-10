@@ -60,11 +60,14 @@ pub(crate) struct Stats {
     pub via_conflict_early: u64,
     /// i5/i7 seen / identified per R1-located read (same population as above).
     pub index_evidence: crate::accounting::IndexEvidenceCounts,
-    /// R1 itself was never located (orientation failed, or R1 not found even
-    /// though oriented) -- demux is structurally unreachable for these, same
-    /// as for Illumina's own index read, which requires nothing about R1/R2
-    /// content but does require the read to exist at all.
+    /// R1 was never located and no index landmark either (orientation failed,
+    /// or neither R1 nor a flanking library constant was found).
     pub index_unreachable: u64,
+    /// R1 not located, but an index placed from the library constants that
+    /// survive (`--index-landmarks`); counted in the early demux above.
+    pub index_landmark: u64,
+    /// Of `index_landmark`, those assigned to a sample.
+    pub index_landmark_assigned: u64,
     // probe barcode
     pub probe_located: u64,
     pub probe_hit: u64,
@@ -129,6 +132,8 @@ impl Stats {
         self.low_complexity_by_base.add(&o.low_complexity_by_base);
         self.undetermined_early += o.undetermined_early;
         self.index_unreachable += o.index_unreachable;
+        self.index_landmark += o.index_landmark;
+        self.index_landmark_assigned += o.index_landmark_assigned;
         self.via_dual_early += o.via_dual_early;
         self.via_i5_only_early += o.via_i5_only_early;
         self.via_i7_only_early += o.via_i7_only_early;

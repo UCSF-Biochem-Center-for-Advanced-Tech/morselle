@@ -101,6 +101,16 @@ pub struct Params {
     #[arg(long, default_value_t = 3)]
     pub index_window: isize,
 
+    /// For reads that stop before the cell-barcode end (no R1 located), place
+    /// i7 from the end of the R2 primer or the start of P7, and i5 from the end
+    /// of P5 or the start of the R1 primer, whichever survives, and let the
+    /// sample sheet decide. Counted in the early demux only (`index_landmark`
+    /// in the metrics); these reads have no barcode and are not emitted. On by
+    /// default; `--index-landmarks false` turns it off.
+    #[arg(long, default_value_t = true, num_args = 0..=1, default_missing_value = "true",
+          action = clap::ArgAction::Set)]
+    pub index_landmarks: bool,
+
     /// Also match an i5/i7 carrying one insertion or deletion inside the index
     /// (one edit in total, no further mismatch), floating over the same
     /// ±`--index-window` frames. Runs only when the mismatch-only search finds
@@ -195,8 +205,9 @@ pub struct Params {
     pub adapter_max_mm: u32,
 
     /// Emit every read that fails to produce a pair to this FASTQ, as the
-    /// original (pre-orientation) read with an `XF:Z:<reason>` tag appended.
-    /// With this set, every input read is accounted for in exactly one place.
+    /// original (pre-orientation) read with an `XF:Z:<reason>` tag appended,
+    /// then `XD:Z:<sample>` when the index demux assigned it to a sample
+    /// (`morselle extract` with a sample sheet). With this set, every input read is accounted for in exactly one place.
     /// Written as multi-member gzip (one member per worker batch; `zcat` reads
     /// it as one stream), or plain FASTQ with `--no-gzip`.
     #[arg(long)]

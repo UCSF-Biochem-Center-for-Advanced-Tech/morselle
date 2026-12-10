@@ -6,6 +6,26 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-10
+
+### Added
+- `extract --index-landmarks` (on by default): a read that stops before the
+  cell-barcode end used to be unreachable for the index demux, because both
+  index anchors hung off the located R1. Such a read still carries its index
+  next to a library constant, so i7 is now placed from the end of the R2
+  primer or the start of P7, and i5 from the end of P5 or the start of the R1
+  primer, whichever survives (each matched alone, at about 12% edits), and the
+  sample sheet decides. These reads have no barcode and are still not
+  emitted; they count in the early demux only. On CAT02 run1 chunk 1,
+  `assigned_early` goes from 62.1% to 87.4% (rdb-convert: 85.7%); 31.4M reads
+  are placed this way and 30.5M assigned. In a 1-in-50 sample, every one of
+  the 426,266 that rdb-convert also assigned went to the same library.
+  Pairs and their files are unchanged. New metrics: `demux.index_landmark`
+  and `demux.index_landmark_assigned`; `index_unreachable` now counts only
+  reads with neither R1 nor a landmark (36.2M → 4.8M).
+- `--failed-output` records carry `XD:Z:<sample>` after `XF:Z:<reason>` when
+  the index demux assigned the read, so failed reads can be triaged by library.
+
 ## [0.8.2] — 2026-10-31
 
 ### Fixed
@@ -1082,7 +1102,8 @@ R1/R2 FASTQs for 10x reference ARC.
 - End-of-run RUN SUMMARY report: timing, throughput, and lost breakdown.
 - Ubuntu install script (`install.sh`) and installation manual (`INSTALL.md`).
 
-[Unreleased]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.7.0...v0.8.0

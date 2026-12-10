@@ -87,32 +87,58 @@ pub(crate) fn process_one(
                 .observe(ev, outcome.via == DemuxVia::Dual);
         }
         let mut early_outcome: Option<Outcome> = early_detail.map(|(o, _)| o);
+        // No R1 end, so no anchor for either index above. Place them from the
+        // library constants that survive instead (see `landmark`). Counted in
+        // the early demux only: such a read has no barcode, so its routing
+        // (`early_outcome`) is left alone.
+        let landmark_outcome = match (sh.demuxer, sh.landmarks) {
+            (Some(d), Some(lm)) if e.r1.is_none() && o.orientation != Orientation::Unknown => {
+                match lm.index_starts(&o.seq, sh.index_len) {
+                    (None, None) => None,
+                    (i5s, i7s) => Some(
+                        d.assign_windowed_detail(&o.seq, i5s, i7s, sh.index_window)
+                            .0,
+                    ),
+                }
+            }
+            _ => None,
+        };
         if sh.demuxer.is_some() {
-            match e.r1 {
-                None => stats.index_unreachable += 1,
-                Some(_) => {
-                    if let Some(o) = early_outcome {
-                        match o.via {
-                            DemuxVia::Dual => stats.via_dual_early += 1,
-                            DemuxVia::I5Only => stats.via_i5_only_early += 1,
-                            DemuxVia::I7Only => stats.via_i7_only_early += 1,
-                            DemuxVia::Conflict => stats.via_conflict_early += 1,
-                            DemuxVia::None => {}
-                        }
+            let counted = match (e.r1, landmark_outcome) {
+                (Some(_), _) => Some(early_outcome),
+                (None, Some(lo)) => {
+                    stats.index_landmark += 1;
+                    if lo.sample.is_some() {
+                        stats.index_landmark_assigned += 1;
                     }
-                    match early_outcome.and_then(|o| o.sample) {
-                        Some(i) => {
-                            if i < stats.per_sample_early.len() {
-                                stats.per_sample_early[i] += 1;
-                                if e.adapter_trimmed
-                                    && i < stats.per_sample_early_boundary_found.len()
-                                {
-                                    stats.per_sample_early_boundary_found[i] += 1;
-                                }
+                    Some(Some(lo))
+                }
+                (None, None) => {
+                    stats.index_unreachable += 1;
+                    None
+                }
+            };
+            if let Some(outcome) = counted {
+                if let Some(o) = outcome {
+                    match o.via {
+                        DemuxVia::Dual => stats.via_dual_early += 1,
+                        DemuxVia::I5Only => stats.via_i5_only_early += 1,
+                        DemuxVia::I7Only => stats.via_i7_only_early += 1,
+                        DemuxVia::Conflict => stats.via_conflict_early += 1,
+                        DemuxVia::None => {}
+                    }
+                }
+                match outcome.and_then(|o| o.sample) {
+                    Some(i) => {
+                        if i < stats.per_sample_early.len() {
+                            stats.per_sample_early[i] += 1;
+                            if e.adapter_trimmed && i < stats.per_sample_early_boundary_found.len()
+                            {
+                                stats.per_sample_early_boundary_found[i] += 1;
                             }
                         }
-                        None => stats.undetermined_early += 1,
                     }
+                    None => stats.undetermined_early += 1,
                 }
             }
         }
@@ -188,7 +214,13 @@ pub(crate) fn process_one(
 
         // Emit the ORIGINAL read (pre-orientation, untrimmed) to the side
         // channel on every path that does not produce a pair, so no input read
-        // is silently dropped.
+        // is silently dropped. `XD:Z:` names the library the early demux
+        // (R1-anchored or landmark) assigned it to, when it did.
+        let failed_sample = early_outcome
+            .or(landmark_outcome)
+            .and_then(|outcome| outcome.sample)
+            .and_then(|i| sh.demuxer.and_then(|d| d.sample_ids().get(i)))
+            .map(String::as_str);
         let mut push_failed = |reason: &str, stats: &mut Stats| -> Result<()> {
             if sh.failed.is_none() {
                 return Ok(());
@@ -197,6 +229,9 @@ pub(crate) fn process_one(
             failed_buf.push(b'@');
             failed_buf.extend_from_slice(id);
             failed_buf.extend_from_slice(format!("\tXF:Z:{reason}").as_bytes());
+            if let Some(lib) = failed_sample {
+                failed_buf.extend_from_slice(format!("\tXD:Z:{lib}").as_bytes());
+            }
             failed_buf.push(b'\n');
             failed_buf.extend_from_slice(seq);
             failed_buf.extend_from_slice(b"\n+\n");

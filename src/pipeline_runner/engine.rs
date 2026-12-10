@@ -151,6 +151,10 @@ pub fn run(cli: &Cli) -> Result<()> {
         .params
         .barcode_metrics
         .then(|| crate::barcode_metrics::SharedBarcodeTable::<10>::new(256));
+    let landmarks = cli
+        .params
+        .index_landmarks
+        .then(super::landmark::Landmarks::default);
     let shared = Shared {
         orient_cfg,
         orient_mode: cli.params.orientation,
@@ -173,6 +177,7 @@ pub fn run(cli: &Cli) -> Result<()> {
         flex: cli.params.flex,
         index_len,
         index_window: cli.params.index_window,
+        landmarks: landmarks.as_ref(),
         n_samples,
         split,
         minimap2: cli.params.minimap2,
