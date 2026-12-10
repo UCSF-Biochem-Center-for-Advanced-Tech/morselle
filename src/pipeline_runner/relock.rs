@@ -28,7 +28,7 @@ const SEARCH_WINDOW: usize = 120;
 
 /// End positions (exclusive) and edit scores of the semi-global best matches
 /// of `pat` (≤ 64 bp) in `text`, Myers' bit-parallel algorithm.
-fn myers_scores(pat: &[u8], text: &[u8]) -> Vec<u32> {
+pub(crate) fn myers_scores(pat: &[u8], text: &[u8]) -> Vec<u32> {
     let m = pat.len();
     debug_assert!((1..=64).contains(&m));
     let mask = if m == 64 { u64::MAX } else { (1u64 << m) - 1 };

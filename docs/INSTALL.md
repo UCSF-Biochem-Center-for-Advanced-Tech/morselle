@@ -271,6 +271,7 @@ orientations; orientation is auto-detected and enforced per file). Useful flags:
 | `--r1-tail-relock` | on | rescue barcodes mislocated by an indel in the R1-primer tail |
 | `--index-window` | 3 | offset-tolerant i5/i7 matching |
 | `--index-indels` | on | also match an i5/i7 with one insertion or deletion (sheet-checked for safety) |
+| `--index-landmarks` | on | demux reads that stop before the barcode end by placing the index from the surviving adapter/primer (counted in the early demux; these reads are not emitted) |
 | `--demux-index` | auto | auto = per read: one index when it names exactly one sample, otherwise both must agree |
 | `--realign` | on | single-indel CB rescue (recovers ~+1% of reads at high precision); disable with `--realign false` |
 | `--cb-insertion` | on | rescue barcodes carrying one extra base (insertion) |

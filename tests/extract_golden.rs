@@ -79,6 +79,8 @@ const DEMUX_COUNTERS: &[&str] = &[
     "assigned_early",
     "undetermined_early",
     "index_unreachable",
+    "index_landmark",
+    "index_landmark_assigned",
     "per_sample",
     "per_sample_early",
 ];
@@ -199,7 +201,8 @@ fn extract_outputs_match_golden() {
 }
 
 /// The early index-evidence counters partition the R1-located reads three
-/// ways (full/partial, seen, identified) and agree with the via breakdown.
+/// ways (full/partial, seen, identified); with the landmark-placed and
+/// unreachable reads they account for every input read.
 #[test]
 fn index_evidence_counters_are_consistent() {
     let dir = tempfile::tempdir().unwrap();
@@ -211,8 +214,19 @@ fn index_evidence_counters_are_consistent() {
         let d = &m["demux"];
         let ie = &d["index_evidence"];
         let n = |k: &str| ie[k].as_u64().unwrap();
-        let located = m["total_reads"].as_u64().unwrap() - d["index_unreachable"].as_u64().unwrap();
+        let dn = |k: &str| d[k].as_u64().unwrap();
+        // Every read is R1-located (the evidence population), placed by
+        // landmarks only, or unreachable; the first two make up the early demux.
+        let located =
+            m["total_reads"].as_u64().unwrap() - dn("index_unreachable") - dn("index_landmark");
         assert_eq!(n("reads"), located, "{}", case.name);
+        assert_eq!(
+            dn("assigned_early") + dn("undetermined_early"),
+            located + dn("index_landmark"),
+            "{}",
+            case.name
+        );
+        assert!(dn("index_landmark_assigned") <= dn("index_landmark"));
         assert_eq!(n("full") + n("partial"), n("reads"));
         assert_eq!(
             n("seen_both") + n("seen_i5_only") + n("seen_i7_only") + n("seen_none"),

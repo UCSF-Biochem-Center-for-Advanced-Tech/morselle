@@ -107,6 +107,8 @@ pub(crate) fn build_metrics(
                 assigned_early_pct: pct(assigned_early, stats.reads),
                 undetermined_early: stats.undetermined_early,
                 index_unreachable: stats.index_unreachable,
+                index_landmark: stats.index_landmark,
+                index_landmark_assigned: stats.index_landmark_assigned,
                 per_sample_early: d
                     .sample_ids()
                     .iter()
@@ -262,6 +264,11 @@ pub(crate) fn report(stats: &Stats, demuxer: Option<&Demuxer>, t: &Timing) {
             undetermined_early = stats.undetermined_early,
             index_unreachable = stats.index_unreachable,
             "  index demux (early, pre-gate -- comparable to Illumina's own post-BCL-Convert demux count)"
+        );
+        info!(
+            reads = stats.index_landmark,
+            assigned = stats.index_landmark_assigned,
+            "    index demux (early): no R1 located, indexes placed from library constants (--index-landmarks)"
         );
         info!(
             via_dual = stats.via_dual_early,

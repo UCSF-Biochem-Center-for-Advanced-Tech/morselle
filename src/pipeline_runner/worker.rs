@@ -54,6 +54,8 @@ pub(crate) struct Shared<'a> {
     pub index_len: usize,
     /// Max frame shift tried when matching i5/i7 (absorbs index-shifting indels).
     pub index_window: isize,
+    /// Index anchors for reads with no R1 end (`--index-landmarks`).
+    pub landmarks: Option<&'a super::landmark::Landmarks>,
     /// Number of sample targets; the Undetermined target (when demuxing) is at
     /// index `n_samples`.
     pub n_samples: usize,
