@@ -180,7 +180,7 @@ SMOKE_SS="tests/fixtures/CE15204_bclconvert_input.csv"
 if [[ -f "$SMOKE_FQ" && -f "$SMOKE_SS" ]]; then
   SMOKE_OUT="$(mktemp -d)"
   log "running smoke test on $SMOKE_FQ ..."
-  if "$BIN_DIR/morselle" extract --fastqs "$SMOKE_FQ" -o "$SMOKE_OUT" --sample-sheet "$SMOKE_SS" \
+  if "$BIN_DIR/morselle" extract --fastqs "$SMOKE_FQ" -o "$SMOKE_OUT" --bclconvert-samplesheet "$SMOKE_SS" \
        >/dev/null 2>&1 \
      && [[ -f "$SMOKE_OUT/metrics_summary.json" ]]; then
     log "smoke test OK (metrics_summary.json written)."
