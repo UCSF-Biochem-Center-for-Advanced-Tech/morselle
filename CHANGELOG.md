@@ -6,6 +6,8 @@ follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.9.0] — 2026-12-10
+
 ### Added
 - `extract --index-landmarks` (on by default): a read that stops before the
   cell-barcode end used to be unreachable for the index demux, because both
@@ -1100,7 +1102,8 @@ R1/R2 FASTQs for 10x reference ARC.
 - End-of-run RUN SUMMARY report: timing, throughput, and lost breakdown.
 - Ubuntu install script (`install.sh`) and installation manual (`INSTALL.md`).
 
-[Unreleased]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.2...HEAD
+[Unreleased]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.2...v0.9.0
 [0.8.2]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.1...v0.8.2
 [0.8.1]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.8.0...v0.8.1
 [0.8.0]: https://github.com/UCSF-Biochem-Center-for-Advanced-Tech/morselle/compare/v0.7.0...v0.8.0
